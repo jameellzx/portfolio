@@ -1,0 +1,67 @@
+/* ---- additions for the full portfolio ---- */
+.nav-links{gap:18px}
+@media(max-width:1099px){.nav-links{display:none!important}.nav-actions{margin-inline-start:auto!important}}
+.f1 b,.f2 b,.f3 b{unicode-bidi:isolate;direction:ltr;display:inline-block}
+/* what I do: linked cards */
+.cards.six{grid-template-columns:1fr}
+@media(min-width:640px){.cards.six{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.cards.six{grid-template-columns:repeat(3,1fr)}}
+.card .go{margin-top:16px;font-size:13px;font-weight:700}
+.card h3{font-size:clamp(20px,2vw,25px)}
+.c-ink{background:var(--ink);color:#fff}.c-white{background:#fff;color:var(--ink)}
+/* AI systems */
+.systems{margin-top:48px;display:grid;gap:18px}
+@media(min-width:760px){.systems{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.systems{grid-template-columns:repeat(3,1fr)}}
+.sys{background:var(--ink-2);border:1.5px solid rgba(129,151,172,.45);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:14px}
+.sys h3{font-size:20px;line-height:1.2}
+.sys p{font-size:14.5px;opacity:.88}
+.flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:auto}
+.flow li{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+.flow li span{background:var(--lav);color:var(--ink);border-radius:8px;padding:6px 10px}
+.flow li:not(:last-child)::after{content:"→";color:var(--lime)}
+html[dir=rtl] .flow li:not(:last-child)::after{content:"←"}
+.sys .fact{border-top:1px solid rgba(189,179,163,.25);padding-top:12px;font-size:13px;color:var(--lime);font-weight:600}
+.sys-more{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.dark .chip a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+/* carousels that fit on one screen: no second copy */
+.track-x.fits{justify-content:center;cursor:default}
+.track-x.fits [data-clone]{display:none}
+.carousel.fits .navbtn{display:none}
+.reel video:focus-visible,.phone video:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.site-meta .pill.live{background:var(--purple);color:#fff}
+.real{margin-top:40px;display:grid;gap:22px}
+@media(min-width:760px){.real{grid-template-columns:1fr 1fr}}
+.real .site p{padding:0 16px 18px;font-size:14px;color:var(--muted)}
+.real-k{margin-top:56px;text-align:center;font-size:22px;font-weight:700}
+.real-s{text-align:center;font-size:14px;color:var(--muted);max-width:620px;margin:8px auto 0}
+.sites-wrap{margin-top:22px}
+/* brand */
+.brand-grid{margin-top:44px;display:grid;gap:18px}
+@media(min-width:760px){.brand-grid{grid-template-columns:repeat(3,1fr)}}
+.bstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:var(--r);padding:24px}
+.bstat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate;text-align:start}
+.bstat span{font-size:14px;opacity:.9}
+.brand-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+.btn-line{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+/* experience */
+.timeline{max-width:860px;margin:48px auto 0;display:grid;gap:14px}
+.job{background:#fff;border-radius:var(--r);padding:20px 22px;border-inline-start:8px solid var(--lav);display:grid;gap:4px 20px}
+@media(min-width:720px){.job{grid-template-columns:180px 1fr}}
+.job .when{font-size:13px;font-weight:700;color:var(--purple);padding-top:3px}
+.job h3{font-size:17px;line-height:1.3}
+.job p{font-size:14.5px;color:#2A3645;margin-top:6px}
+.edu{max-width:860px;margin:18px auto 0;display:grid;gap:14px}
+@media(min-width:720px){.edu{grid-template-columns:1fr 1fr}}
+.edu div{background:var(--purple);color:#fff;border-radius:var(--r);padding:18px 22px;font-size:14.5px}
+.edu b{display:block;font-size:16px;margin-bottom:4px}
+.step h3{line-height:1.3}
+.credits{margin-top:26px;font-size:12px;opacity:.75}
+.credits summary{cursor:pointer}.credits p{margin-top:8px;max-width:900px}.credits a{text-decoration:underline}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+.stat .big{unicode-bidi:plaintext}
+html[dir=rtl] .kpi b,html[dir=rtl] .bstat b{text-align:right}
+@media(max-width:767px){.cases .case.rv{opacity:1;transform:none}}
+.shot-img img{height:auto}
+html[dir=rtl] .float b{margin-left:6px;margin-right:0}
