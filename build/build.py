@@ -7,12 +7,12 @@ assert set(EN)==set(AR), set(EN)^set(AR)
 ARROWS='''<button class="navbtn prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#0E141C" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button><button class="navbtn next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#0E141C" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button>'''
 def t(k): return f'data-i18n="{k}"'
 def add(k,p): EN[k],AR[k]=p
-sysh=""
+add("ed_see",("Watch samples ↓","شوف النماذج ↓")); sysh=""
 for i,s in enumerate(SYS):
     add(f"s{i}h",s["h"]); add(f"s{i}p",s["p"]); add(f"s{i}f",s["f"])
     li=""
     for j,(a,b) in enumerate(zip(*s["flow"])): add(f"s{i}_{j}",(a,b)); li+=f'<li><span {t(f"s{i}_{j}")}></span></li>'
-    sysh+=f'<article class="sys rv"><h3 {t(f"s{i}h")}></h3><p {t(f"s{i}p")}></p><ol class="flow">{li}</ol><div class="fact" {t(f"s{i}f")}></div></article>\n'
+    sysh+=f'<article class="sys rv"><h3 {t(f"s{i}h")}></h3><p {t(f"s{i}p")}></p><ol class="flow">{li}</ol><div class="fact" {t(f"s{i}f")}></div>{f'<a class="more" href="{s["link"]}" {t("ed_see")}></a>' if "link" in s else ""}</article>\n'
 sales=""
 for i,(h,p) in enumerate(SALES):
     add(f"l{i}h",h); add(f"l{i}p",p); sales+=f'<div class="step rv"><div class="step-top"><span class="num">{i+1}</span><h3 {t(f"l{i}h")}></h3></div><p {t(f"l{i}p")}></p></div>\n'

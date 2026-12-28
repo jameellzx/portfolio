@@ -380,7 +380,7 @@ html[dir=rtl] .flow li:not(:last-child)::after{content:"←"}
 .sites-wrap{margin-top:22px}
 /* brand */
 .brand-grid{margin-top:44px;display:grid;gap:18px}
-@media(min-width:760px){.brand-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.brand-grid{grid-template-columns:repeat(2,1fr)}}
 .bstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:var(--r);padding:24px}
 .bstat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate;text-align:start}
 .bstat span{font-size:14px;opacity:.9}
@@ -407,6 +407,8 @@ html[dir=rtl] .kpi b,html[dir=rtl] .bstat b{text-align:right}
 @media(max-width:767px){.cases .case.rv{opacity:1;transform:none}}
 .shot-img img{height:auto}
 html[dir=rtl] .float b{margin-left:6px;margin-right:0}
+@media(min-width:1100px){.brand-grid{grid-template-columns:repeat(4,1fr)}}
+.sys .more{font-size:14px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:4px}
 
 </style>
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
@@ -431,7 +433,7 @@ html[dir=rtl] .float b{margin-left:6px;margin-right:0}
   <div class="phone-stage rv"><span class="dot d1"></span><span class="dot d2"></span>
     <div class="phone"><video id="heroVid" src="videos/hero.mp4" poster="videos/hero.jpg" playsinline preload="metadata"></video>
     <button class="playbtn" id="heroPlay" aria-label="Play video"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button></div>
-    <div class="float f1"><b>14x</b><span data-i18n="f1">return on ads</span></div><div class="float f2"><b>945K</b><span data-i18n="f2">views in 90 days</span></div><div class="float f3"><b>244</b><span data-i18n="f3">leads collected by AI</span></div>
+    <div class="float f1"><b>14x</b><span data-i18n="f1">return on ads</span></div><div class="float f2"><b>945K</b><span data-i18n="f2">views, 29 Sep–27 Dec 2026</span></div><div class="float f3"><b>244</b><span data-i18n="f3">leads collected by AI</span></div>
   </div>
 </div></section>
 
@@ -462,14 +464,17 @@ html[dir=rtl] .float b{margin-left:6px;margin-right:0}
 
 <section class="sec dark" id="ai"><div class="wrap">
   <h2 class="h2 rv" data-i18n="ai_h">AI systems I built</h2><p class="sub rv" data-i18n="ai_sub">I built these for my own business. They save me work I would otherwise do by hand.</p>
-  <div class="systems" id="systems"><article class="sys rv"><h3 data-i18n="s0h">Content system</h3><p data-i18n="s0p">Researches topics, tracks competitors, drafts scripts, edits the videos and posts them. I film and check the work.</p><ol class="flow"><li><span data-i18n="s0_0">Research</span></li><li><span data-i18n="s0_1">Script</span></li><li><span data-i18n="s0_2">Edit</span></li><li><span data-i18n="s0_3">Post</span></li></ol><div class="fact" data-i18n="s0f">15+ custom Claude skills working together</div></article>
-<article class="sys rv"><h3 data-i18n="s1h">Lead generator</h3><p data-i18n="s1p">Finds Kuwait businesses that are running ads, collects their public business details and sends them to my CRM.</p><ol class="flow"><li><span data-i18n="s1_0">Find ads</span></li><li><span data-i18n="s1_1">Check business</span></li><li><span data-i18n="s1_2">Save to CRM</span></li></ol><div class="fact" data-i18n="s1f">244 leads, 20 niches, 85 automated tests</div></article>
-<article class="sys rv"><h3 data-i18n="s2h">Comment-to-DM system</h3><p data-i18n="s2p">Someone comments a word on my reel, gets the link in their DMs, opens a free page and can join my community. Built on an open-source tool that I host and extended.</p><ol class="flow"><li><span data-i18n="s2_0">Comment</span></li><li><span data-i18n="s2_1">Automatic DM</span></li><li><span data-i18n="s2_2">Free page</span></li><li><span data-i18n="s2_3">Community</span></li></ol><div class="fact" data-i18n="s2f">7,200+ automatic DMs sent in December 2026</div></article>
-<article class="sys rv"><h3 data-i18n="s3h">My own data APIs</h3><p data-i18n="s3p">Small tools that give my agents live market data. I also built a Claude skill that reads a website's network requests and turns them into a working API file.</p><ol class="flow"><li><span data-i18n="s3_0">Website</span></li><li><span data-i18n="s3_1">API</span></li><li><span data-i18n="s3_2">AI agent</span></li></ol><div class="fact" data-i18n="s3f">Google Maps, Meta Ad Library, LinkedIn, Reddit, Instagram, TikTok</div></article>
-<article class="sys rv"><h3 data-i18n="s4h">YouTube Shorts pipeline</h3><p data-i18n="s4p">Finds clips, edits them and publishes to the channel without manual steps.</p><ol class="flow"><li><span data-i18n="s4_0">Find</span></li><li><span data-i18n="s4_1">Edit</span></li><li><span data-i18n="s4_2">Publish</span></li></ol><div class="fact" data-i18n="s4f">Set to publish 4 Shorts a day</div></article>
-<article class="sys rv"><h3 data-i18n="s5h">Personal AI assistant</h3><p data-i18n="s5p">Tracks my goals and tasks, plans the day, and answers me on Telegram.</p><ol class="flow"><li><span data-i18n="s5_0">Goals</span></li><li><span data-i18n="s5_1">Daily plan</span></li><li><span data-i18n="s5_2">Telegram</span></li></ol><div class="fact" data-i18n="s5f">Runs by itself every morning and evening</div></article>
+  <div class="systems" id="systems"><article class="sys rv"><h3 data-i18n="s0h">Custom video editing system</h3><p data-i18n="s0p">Turns raw footage into a finished reel: tight cuts, Arabic captions timed to each word, motion graphics, B-roll and sound.</p><ol class="flow"><li><span data-i18n="s0_0">Raw footage</span></li><li><span data-i18n="s0_1">Cut</span></li><li><span data-i18n="s0_2">Captions &amp; graphics</span></li><li><span data-i18n="s0_3">Sound</span></li><li><span data-i18n="s0_4">Reel</span></li></ol><div class="fact" data-i18n="s0f">30+ repeatable video styles</div><a class="more" href="#video" data-i18n="ed_see">Watch samples ↓</a></article>
+<article class="sys rv"><h3 data-i18n="s1h">Content system</h3><p data-i18n="s1p">Researches topics, tracks competitors, drafts scripts, edits the videos and posts them. I film and check the work.</p><ol class="flow"><li><span data-i18n="s1_0">Research</span></li><li><span data-i18n="s1_1">Script</span></li><li><span data-i18n="s1_2">Edit</span></li><li><span data-i18n="s1_3">Post</span></li></ol><div class="fact" data-i18n="s1f">15+ custom Claude skills working together</div></article>
+<article class="sys rv"><h3 data-i18n="s2h">Lead generator</h3><p data-i18n="s2p">Finds Kuwait businesses that are running ads, collects their public business details and sends them to my CRM.</p><ol class="flow"><li><span data-i18n="s2_0">Find ads</span></li><li><span data-i18n="s2_1">Check business</span></li><li><span data-i18n="s2_2">Save to CRM</span></li></ol><div class="fact" data-i18n="s2f">244 leads, 20 niches, 85 automated tests</div></article>
+<article class="sys rv"><h3 data-i18n="s3h">Content funnel: from comment to community</h3><p data-i18n="s3p">Someone comments a word on my reel, gets the link in their DMs, opens a free page and can join my community. Built on an open-source tool that I host and extended.</p><ol class="flow"><li><span data-i18n="s3_0">Comment</span></li><li><span data-i18n="s3_1">Automatic DM</span></li><li><span data-i18n="s3_2">Free page</span></li><li><span data-i18n="s3_3">Community</span></li></ol><div class="fact" data-i18n="s3f">7,200+ automatic DMs sent in December 2026</div></article>
+<article class="sys rv"><h3 data-i18n="s4h">Analytics dashboard</h3><p data-i18n="s4p">Joins Instagram numbers, DMs sent, page visits and clicks in one place, for every video. I test 3 hook versions of each video and see which one wins.</p><ol class="flow"><li><span data-i18n="s4_0">Views</span></li><li><span data-i18n="s4_1">DMs</span></li><li><span data-i18n="s4_2">Page visits</span></li><li><span data-i18n="s4_3">Clicks</span></li></ol><div class="fact" data-i18n="s4f">Results per video and per hook version</div></article>
+<article class="sys rv"><h3 data-i18n="s5h">Skill Guard</h3><p data-i18n="s5p">Scans AI skills and plugins for security risks before they are installed. Built on NVIDIA SkillSpector.</p><ol class="flow"><li><span data-i18n="s5_0">New plugin</span></li><li><span data-i18n="s5_1">Security scan</span></li><li><span data-i18n="s5_2">Install or block</span></li></ol><div class="fact" data-i18n="s5f">Packaged as an installer for my students</div></article>
+<article class="sys rv"><h3 data-i18n="s6h">My own data APIs</h3><p data-i18n="s6p">Small tools that give my agents live market data. I also built a Claude skill that reads a website's network requests and turns them into a working API file.</p><ol class="flow"><li><span data-i18n="s6_0">Website</span></li><li><span data-i18n="s6_1">API</span></li><li><span data-i18n="s6_2">AI agent</span></li></ol><div class="fact" data-i18n="s6f">Google Maps, Meta Ad Library, LinkedIn, Reddit, Instagram, TikTok</div></article>
+<article class="sys rv"><h3 data-i18n="s7h">YouTube Shorts pipeline</h3><p data-i18n="s7p">Finds clips, edits them and publishes to the channel without manual steps.</p><ol class="flow"><li><span data-i18n="s7_0">Find</span></li><li><span data-i18n="s7_1">Edit</span></li><li><span data-i18n="s7_2">Publish</span></li></ol><div class="fact" data-i18n="s7f">Set to publish 4 Shorts a day</div></article>
+<article class="sys rv"><h3 data-i18n="s8h">Personal AI assistant</h3><p data-i18n="s8p">Tracks my goals and tasks, plans the day, and answers me on Telegram.</p><ol class="flow"><li><span data-i18n="s8_0">Goals</span></li><li><span data-i18n="s8_1">Daily plan</span></li><li><span data-i18n="s8_2">Telegram</span></li></ol><div class="fact" data-i18n="s8f">Runs by itself every morning and evening</div></article>
 </div>
-  <div class="sys-more rv"><span class="chip" data-i18n="ax1">15+ custom Claude skills</span><span class="chip" data-i18n="ax2">Self-hosted CRM driven by AI agents</span><span class="chip" data-i18n="ax3">Automatic reports from Meta Ads and Shopify</span><span class="chip" data-i18n="ax4">Library of 30+ repeatable video styles</span><span class="chip" data-i18n="ax5">Dashboard that tracks views, DMs and clicks per video</span><span class="chip" data-i18n="ax6">Security scanner for AI skills, built on NVIDIA SkillSpector</span></div>
+  <div class="sys-more rv"><span class="chip" data-i18n="ax1">15+ custom Claude skills</span><span class="chip" data-i18n="ax2">Self-hosted CRM driven by AI agents</span><span class="chip" data-i18n="ax3">Automatic reports from Meta Ads and Shopify</span><span class="chip" data-i18n="ax4">39 Arabic landing pages with visit and click tracking</span></div>
 </div></section>
 
 <section class="brands" aria-label="Brands"><div class="wrap brands-in">
@@ -511,7 +516,7 @@ html[dir=rtl] .float b{margin-left:6px;margin-right:0}
 
 
 <section class="sec dark" id="video"><div class="wrap">
-  <h2 class="h2 rv" data-i18n="v_h">Video, motion &amp; editing</h2><p class="sub rv" data-i18n="v_sub">Pick a type, then tap a video to watch it with sound.</p>
+  <h2 class="h2 rv" data-i18n="v_h">Video, motion &amp; editing</h2><p class="sub rv" data-i18n="v_sub">The reels were edited with my own video editing system. Pick a type, then tap a video to watch it with sound.</p>
   <div class="filters rv" data-for="vwall"><button class="filt on" data-f="edits" data-i18n="vf1">Reels &amp; editing</button><button class="filt" data-f="motion" data-i18n="vf2">Motion design</button><button class="filt" data-f="films" data-i18n="vf3">Animated films</button></div></div>
   <div class="carousel wall-wrap"><div class="track-x wall" id="vwall"></div><button class="navbtn prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#0E141C" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button><button class="navbtn next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#0E141C" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button></div>
 </section>
@@ -520,7 +525,7 @@ html[dir=rtl] .float b{margin-left:6px;margin-right:0}
   <h2 class="h2 up rv" data-i18n="sites_h">Websites</h2><p class="sub rv" data-i18n="sites_sub">Two live sites of my own first, then demo designs.</p>
   <div class="real">
     <a class="site rv" href="https://www.dokidokikw.com" target="_blank" rel="noopener"><div class="site-shot"><img src="sites/doki.webp" alt="Doki Doki online store" loading="lazy"></div><div class="site-meta"><b data-i18n="r1h">Doki Doki store</b><span class="pill live" data-i18n="live">Live</span></div><p data-i18n="r1p">My own Shopify store. Built from zero, with 310 orders.</p></a>
-    <a class="site rv" href="https://tools.dmjameel.uk/artcraft/" target="_blank" rel="noopener"><div class="site-shot"><img src="sites/tools.webp" alt="One of the free resource pages" loading="lazy"></div><div class="site-meta"><b data-i18n="r2h">Free AI resource pages</b><span class="pill live" data-i18n="live">Live</span></div><p data-i18n="r2p">Arabic pages I publish for my followers, one page per tool.</p></a>
+    <a class="site rv" href="https://tools.dmjameel.uk/artcraft/" target="_blank" rel="noopener"><div class="site-shot"><img src="sites/tools.webp" alt="One of the free resource pages" loading="lazy"></div><div class="site-meta"><b data-i18n="r2h">Free AI resource pages</b><span class="pill live" data-i18n="live">Live</span></div><p data-i18n="r2p">39 Arabic landing pages for my followers, one per freebie, with visit and click tracking.</p></a>
   </div>
   <h3 class="real-k rv" data-i18n="demo_h">Demo stores &amp; landing pages</h3><p class="real-s rv" data-i18n="demo_s">Rebuilt from template designs to show the quality I can build. These are demos, not client websites.</p></div>
   <div class="carousel sites-wrap"><div class="track-x site-grid" id="siteGrid"></div><button class="navbtn prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#0E141C" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button><button class="navbtn next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#0E141C" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button></div>
@@ -540,7 +545,7 @@ html[dir=rtl] .float b{margin-left:6px;margin-right:0}
 
 <section class="sec purple" id="community"><div class="wrap">
   <h2 class="h2 rv" data-i18n="b_h">My personal brand &amp; AI community</h2><p class="sub rv" data-i18n="b_sub">I post AI content every day in Arabic, and I built a community that teaches AI tools step by step. I film and edit all of the lessons.</p>
-  <div class="brand-grid"><div class="bstat rv"><b>945,000</b><span data-i18n="b1">Instagram views in 90 days, and 4,300+ new followers (to 27 Dec 2026)</span></div><div class="bstat rv"><b>1,300+</b><span data-i18n="b2">new followers from a single reel, which reached 260,000 views</span></div><div class="bstat rv"><b data-i18n="b3n">2 a day</b><span data-i18n="b3">videos posted, with my own AI system doing research, editing and posting</span></div></div>
+  <div class="brand-grid"><div class="bstat rv"><b>945,000</b><span data-i18n="b1">Instagram views in 90 days (29 Sep to 27 Dec 2026)</span></div><div class="bstat rv"><b>3,100+</b><span data-i18n="b4">net new followers in 60 days, all organic with no ad spend (29 Oct to 27 Dec 2026). 2,600+ of them came in the last two weeks.</span></div><div class="bstat rv"><b>1,300+</b><span data-i18n="b2">new followers from a single reel, which reached 260,000 views</span></div><div class="bstat rv"><b data-i18n="b3n">2 a day</b><span data-i18n="b3">videos posted, with my own AI system doing research, editing and posting</span></div></div>
   <div class="brand-cta rv"><a class="btn btn-white" href="https://www.skool.com/jameel-ai-2993/about" target="_blank" rel="noopener"><span data-i18n="b_skool">Visit the community</span> <span class="arrow">→</span></a><a class="btn btn-line" href="https://www.instagram.com/jameel.archives/" target="_blank" rel="noopener">Instagram ↗</a></div>
 </div></section>
 
@@ -645,7 +650,7 @@ const I18N = {
 "h1": "AI agents, ads and content that do <span class=\"hl\">real work</span>",
 "lead": "I build AI agents for research, content, leads and reporting. I know the work they automate because I have done it by hand: selling to hospitals, running ads, filming, and answering customers.",
 "f1": "return on ads",
-"f2": "views in 90 days",
+"f2": "views, 29 Sep–27 Dec 2026",
 "f3": "leads collected by AI",
 "photo_tag": "AI, marketing & sales",
 "about_k": "About <b>Jameel</b>",
@@ -679,9 +684,7 @@ const I18N = {
 "ax1": "15+ custom Claude skills",
 "ax2": "Self-hosted CRM driven by AI agents",
 "ax3": "Automatic reports from Meta Ads and Shopify",
-"ax4": "Library of 30+ repeatable video styles",
-"ax5": "Dashboard that tracks views, DMs and clicks per video",
-"ax6": "Security scanner for AI skills, built on NVIDIA SkillSpector",
+"ax4": "39 Arabic landing pages with visit and click tracking",
 "brands_k": "Brands I've grown",
 "f_all": "All",
 "f_jarib": "Jarib Academy",
@@ -728,7 +731,7 @@ const I18N = {
 "pr3h": "Doki Doki · Shopify sales",
 "pr3p": "KWD 7,468 in total sales and 310 orders, Apr 2025 to Sep 2026.",
 "v_h": "Video, motion & editing",
-"v_sub": "Pick a type, then tap a video to watch it with sound.",
+"v_sub": "The reels were edited with my own video editing system. Pick a type, then tap a video to watch it with sound.",
 "vf1": "Reels & editing",
 "vf2": "Motion design",
 "vf3": "Animated films",
@@ -870,7 +873,7 @@ const I18N = {
 "r1h": "Doki Doki store",
 "r1p": "My own Shopify store. Built from zero, with 310 orders.",
 "r2h": "Free AI resource pages",
-"r2p": "Arabic pages I publish for my followers, one page per tool.",
+"r2p": "39 Arabic landing pages for my followers, one per freebie, with visit and click tracking.",
 "demo_h": "Demo stores & landing pages",
 "demo_s": "Rebuilt from template designs to show the quality I can build. These are demos, not client websites.",
 "sites_all": "Open the full gallery",
@@ -892,7 +895,8 @@ const I18N = {
 "sl_sub": "I have sold to doctors, collectors and walk-in shoppers, and advertised to parents. That is why my AI agents and my ads are built around the customer.",
 "b_h": "My personal brand & AI community",
 "b_sub": "I post AI content every day in Arabic, and I built a community that teaches AI tools step by step. I film and edit all of the lessons.",
-"b1": "Instagram views in 90 days, and 4,300+ new followers (to 27 Dec 2026)",
+"b1": "Instagram views in 90 days (29 Sep to 27 Dec 2026)",
+"b4": "net new followers in 60 days, all organic with no ad spend (29 Oct to 27 Dec 2026). 2,600+ of them came in the last two weeks.",
 "b2": "new followers from a single reel, which reached 260,000 views",
 "b3n": "2 a day",
 "b3": "videos posted, with my own AI system doing research, editing and posting",
@@ -921,44 +925,66 @@ const I18N = {
 "foot_loc": "Kuwait · Open to clients worldwide",
 "cred_k": "Film credits",
 "wa_msg": "Hi Jameel, I saw your portfolio and want to talk to you.",
-"s0h": "Content system",
-"s0p": "Researches topics, tracks competitors, drafts scripts, edits the videos and posts them. I film and check the work.",
-"s0f": "15+ custom Claude skills working together",
-"s0_0": "Research",
-"s0_1": "Script",
-"s0_2": "Edit",
-"s0_3": "Post",
-"s1h": "Lead generator",
-"s1p": "Finds Kuwait businesses that are running ads, collects their public business details and sends them to my CRM.",
-"s1f": "244 leads, 20 niches, 85 automated tests",
-"s1_0": "Find ads",
-"s1_1": "Check business",
-"s1_2": "Save to CRM",
-"s2h": "Comment-to-DM system",
-"s2p": "Someone comments a word on my reel, gets the link in their DMs, opens a free page and can join my community. Built on an open-source tool that I host and extended.",
-"s2f": "7,200+ automatic DMs sent in December 2026",
-"s2_0": "Comment",
-"s2_1": "Automatic DM",
-"s2_2": "Free page",
-"s2_3": "Community",
-"s3h": "My own data APIs",
-"s3p": "Small tools that give my agents live market data. I also built a Claude skill that reads a website's network requests and turns them into a working API file.",
-"s3f": "Google Maps, Meta Ad Library, LinkedIn, Reddit, Instagram, TikTok",
-"s3_0": "Website",
-"s3_1": "API",
-"s3_2": "AI agent",
-"s4h": "YouTube Shorts pipeline",
-"s4p": "Finds clips, edits them and publishes to the channel without manual steps.",
-"s4f": "Set to publish 4 Shorts a day",
-"s4_0": "Find",
-"s4_1": "Edit",
-"s4_2": "Publish",
-"s5h": "Personal AI assistant",
-"s5p": "Tracks my goals and tasks, plans the day, and answers me on Telegram.",
-"s5f": "Runs by itself every morning and evening",
-"s5_0": "Goals",
-"s5_1": "Daily plan",
-"s5_2": "Telegram",
+"ed_see": "Watch samples ↓",
+"s0h": "Custom video editing system",
+"s0p": "Turns raw footage into a finished reel: tight cuts, Arabic captions timed to each word, motion graphics, B-roll and sound.",
+"s0f": "30+ repeatable video styles",
+"s0_0": "Raw footage",
+"s0_1": "Cut",
+"s0_2": "Captions & graphics",
+"s0_3": "Sound",
+"s0_4": "Reel",
+"s1h": "Content system",
+"s1p": "Researches topics, tracks competitors, drafts scripts, edits the videos and posts them. I film and check the work.",
+"s1f": "15+ custom Claude skills working together",
+"s1_0": "Research",
+"s1_1": "Script",
+"s1_2": "Edit",
+"s1_3": "Post",
+"s2h": "Lead generator",
+"s2p": "Finds Kuwait businesses that are running ads, collects their public business details and sends them to my CRM.",
+"s2f": "244 leads, 20 niches, 85 automated tests",
+"s2_0": "Find ads",
+"s2_1": "Check business",
+"s2_2": "Save to CRM",
+"s3h": "Content funnel: from comment to community",
+"s3p": "Someone comments a word on my reel, gets the link in their DMs, opens a free page and can join my community. Built on an open-source tool that I host and extended.",
+"s3f": "7,200+ automatic DMs sent in December 2026",
+"s3_0": "Comment",
+"s3_1": "Automatic DM",
+"s3_2": "Free page",
+"s3_3": "Community",
+"s4h": "Analytics dashboard",
+"s4p": "Joins Instagram numbers, DMs sent, page visits and clicks in one place, for every video. I test 3 hook versions of each video and see which one wins.",
+"s4f": "Results per video and per hook version",
+"s4_0": "Views",
+"s4_1": "DMs",
+"s4_2": "Page visits",
+"s4_3": "Clicks",
+"s5h": "Skill Guard",
+"s5p": "Scans AI skills and plugins for security risks before they are installed. Built on NVIDIA SkillSpector.",
+"s5f": "Packaged as an installer for my students",
+"s5_0": "New plugin",
+"s5_1": "Security scan",
+"s5_2": "Install or block",
+"s6h": "My own data APIs",
+"s6p": "Small tools that give my agents live market data. I also built a Claude skill that reads a website's network requests and turns them into a working API file.",
+"s6f": "Google Maps, Meta Ad Library, LinkedIn, Reddit, Instagram, TikTok",
+"s6_0": "Website",
+"s6_1": "API",
+"s6_2": "AI agent",
+"s7h": "YouTube Shorts pipeline",
+"s7p": "Finds clips, edits them and publishes to the channel without manual steps.",
+"s7f": "Set to publish 4 Shorts a day",
+"s7_0": "Find",
+"s7_1": "Edit",
+"s7_2": "Publish",
+"s8h": "Personal AI assistant",
+"s8p": "Tracks my goals and tasks, plans the day, and answers me on Telegram.",
+"s8f": "Runs by itself every morning and evening",
+"s8_0": "Goals",
+"s8_1": "Daily plan",
+"s8_2": "Telegram",
 "l0h": "Hospital & clinic sales",
 "l0p": "Sold medical devices, booked my own meetings and gave 30+ product presentations to doctors and hospital teams.",
 "l1h": "5 to 6 meetings a day",
@@ -1022,7 +1048,7 @@ const I18N = {
 "h1": "وكلاء ذكاء اصطناعي وإعلانات ومحتوى <span class=\"hl\">تسوي شغل حقيقي</span>",
 "lead": "أبني وكلاء ذكاء اصطناعي للبحث والمحتوى والعملاء المحتملين والتقارير. وأعرف الشغل اللي يسوونه لأني سويته بيدي: بعت للمستشفيات، وشغّلت إعلانات، وصوّرت، ورديت على العملاء.",
 "f1": "عائد الإعلانات",
-"f2": "مشاهدة في ٩٠ يوم",
+"f2": "مشاهدة، 29 سبتمبر–27 ديسمبر 2026",
 "f3": "عميل محتمل عن طريق الذكاء الاصطناعي",
 "photo_tag": "ذكاء اصطناعي وتسويق ومبيعات",
 "about_k": "عن <b>جميل</b>",
@@ -1056,9 +1082,7 @@ const I18N = {
 "ax1": "أكثر من ١٥ مهارة خاصة لـ Claude",
 "ax2": "نظام CRM مستضاف عندي يديره وكلاء ذكاء اصطناعي",
 "ax3": "تقارير تلقائية من إعلانات ميتا وشوبيفاي",
-"ax4": "مكتبة فيها أكثر من ٣٠ ستايل فيديو جاهز لإعادة الاستخدام",
-"ax5": "لوحة تتابع المشاهدات والرسائل والضغطات لكل فيديو",
-"ax6": "أداة فحص أمان لمهارات الذكاء الاصطناعي، مبنية على NVIDIA SkillSpector",
+"ax4": "٣٩ صفحة هبوط بالعربي مع تتبع الزيارات والضغطات",
 "brands_k": "براندات كبّرتها",
 "f_all": "الكل",
 "f_jarib": "أكاديمية جرّب",
@@ -1105,7 +1129,7 @@ const I18N = {
 "pr3h": "دوكي دوكي · مبيعات شوبيفاي",
 "pr3p": "7,468 د.ك مبيعات و310 طلب، من أبريل 2025 إلى سبتمبر 2026.",
 "v_h": "فيديو وموشن ومونتاج",
-"v_sub": "اختر النوع، وبعدها اضغط على الفيديو عشان تشوفه بالصوت.",
+"v_sub": "مونتاج الريلز سويته بنظام المونتاج الخاص فيني. اختر النوع، وبعدها اضغط على الفيديو عشان تشوفه بالصوت.",
 "vf1": "ريلز ومونتاج",
 "vf2": "موشن ديزاين",
 "vf3": "أفلام أنيميشن",
@@ -1247,7 +1271,7 @@ const I18N = {
 "r1h": "متجر دوكي دوكي",
 "r1p": "متجري على شوبيفاي. بنيته من الصفر، ووصل 310 طلب.",
 "r2h": "صفحات مجانية عن أدوات الذكاء الاصطناعي",
-"r2p": "صفحات بالعربي أنشرها للمتابعين، صفحة لكل أداة.",
+"r2p": "٣٩ صفحة هبوط بالعربي للمتابعين، صفحة لكل هدية مجانية، مع تتبع الزيارات والضغطات.",
 "demo_h": "متاجر وصفحات هبوط تجريبية",
 "demo_s": "أعدت بناءها من تصاميم قوالب جاهزة عشان أبيّن المستوى اللي أقدر أسويه. هذي تجارب، مو مواقع عملاء.",
 "sites_all": "افتح المعرض كامل",
@@ -1269,7 +1293,8 @@ const I18N = {
 "sl_sub": "بعت لدكاترة وهواة تجميع وزباين محلات، وسويت إعلانات للأهالي. عشان چذي وكلائي وإعلاناتي مبنية حول العميل.",
 "b_h": "البراند الشخصي ومجتمع الذكاء الاصطناعي",
 "b_sub": "أنشر محتوى عن الذكاء الاصطناعي كل يوم بالعربي، وبنيت مجتمع يعلّم أدواته خطوة بخطوة. وأصوّر وأمنتج كل الدروس بنفسي.",
-"b1": "مشاهدة على إنستغرام في ٩٠ يوم، وأكثر من 4,300 متابع جديد (لين 27 ديسمبر 2026)",
+"b1": "مشاهدة على إنستغرام في ٩٠ يوم (من 29 سبتمبر إلى 27 ديسمبر 2026)",
+"b4": "صافي متابعين جدد في ٦٠ يوم، بدون أي إعلانات (من 29 أكتوبر إلى 27 ديسمبر 2026). أكثر من 2,600 منهم في آخر أسبوعين.",
 "b2": "متابع جديد من ريل واحد وصل 260,000 مشاهدة",
 "b3n": "٢ باليوم",
 "b3": "فيديوهات أنشرها، ونظامي يسوي البحث والمونتاج والنشر",
@@ -1298,44 +1323,66 @@ const I18N = {
 "foot_loc": "الكويت · متاح للعمل مع عملاء من كل مكان",
 "cred_k": "مصادر الأفلام",
 "wa_msg": "هلا جميل، شفت البورتفوليو مالك وأبي أتكلم معاك.",
-"s0h": "نظام المحتوى",
-"s0p": "يبحث عن المواضيع، ويتابع المنافسين، ويكتب مسودات السكريبتات، ويمنتج الفيديوهات وينشرها. وأنا أصوّر وأراجع الشغل.",
-"s0f": "أكثر من ١٥ مهارة خاصة لـ Claude تشتغل مع بعض",
-"s0_0": "بحث",
-"s0_1": "سكريبت",
-"s0_2": "مونتاج",
-"s0_3": "نشر",
-"s1h": "نظام العملاء المحتملين",
-"s1p": "يلقى الشركات في الكويت اللي تشغّل إعلانات، ويجمع بياناتها التجارية المعلنة، ويرسلها لنظام العملاء عندي.",
-"s1f": "244 عميل محتمل، و٢٠ مجال، و٨٥ اختبار تلقائي",
-"s1_0": "بحث عن إعلانات",
-"s1_1": "فحص الشركة",
-"s1_2": "حفظ في CRM",
-"s2h": "نظام الرد على التعليقات برسالة خاصة",
-"s2p": "إذا أحد كتب كلمة تحت الريل، يوصله الرابط على الخاص، ويفتح صفحة مجانية، ويقدر ينضم للمجتمع. مبني على أداة مفتوحة المصدر شغّلتها عندي وطوّرتها.",
-"s2f": "أكثر من 7,200 رسالة تلقائية في ديسمبر 2026",
-"s2_0": "تعليق",
-"s2_1": "رسالة تلقائية",
-"s2_2": "صفحة مجانية",
-"s2_3": "المجتمع",
-"s3h": "واجهات بيانات (API) من صنعي",
-"s3p": "أدوات صغيرة تعطي وكلائي بيانات السوق أول بأول. وبنيت بعد مهارة لـ Claude تقرأ طلبات الشبكة في الموقع وتحوّلها إلى ملف API شغّال.",
-"s3f": "خرائط Google، ومكتبة إعلانات ميتا، وLinkedIn، وReddit، وإنستغرام، وتيك توك",
-"s3_0": "موقع",
-"s3_1": "واجهة API",
-"s3_2": "وكيل ذكي",
-"s4h": "خط إنتاج يوتيوب شورتس",
-"s4p": "يلقى المقاطع، ويمنتجها، وينشرها على القناة بدون خطوات يدوية.",
-"s4f": "مضبوط عشان ينشر ٤ شورتس باليوم",
-"s4_0": "بحث",
-"s4_1": "مونتاج",
-"s4_2": "نشر",
-"s5h": "مساعد شخصي ذكي",
-"s5p": "يتابع أهدافي ومهامي، ويرتب يومي، ويرد علي على تيليجرام.",
-"s5f": "يشتغل تلقائياً كل صباح ومساء",
-"s5_0": "أهداف",
-"s5_1": "خطة اليوم",
-"s5_2": "تيليجرام",
+"ed_see": "شوف النماذج ↓",
+"s0h": "نظام مونتاج خاص",
+"s0p": "يحوّل التصوير الخام إلى ريل جاهز: قص مرتب، وكابشن عربي على توقيت كل كلمة، وموشن قرافيكس، وبي رول، وصوت.",
+"s0f": "أكثر من ٣٠ ستايل فيديو جاهز لإعادة الاستخدام",
+"s0_0": "تصوير خام",
+"s0_1": "قص",
+"s0_2": "كابشن وقرافيكس",
+"s0_3": "صوت",
+"s0_4": "ريل جاهز",
+"s1h": "نظام المحتوى",
+"s1p": "يبحث عن المواضيع، ويتابع المنافسين، ويكتب مسودات السكريبتات، ويمنتج الفيديوهات وينشرها. وأنا أصوّر وأراجع الشغل.",
+"s1f": "أكثر من ١٥ مهارة خاصة لـ Claude تشتغل مع بعض",
+"s1_0": "بحث",
+"s1_1": "سكريبت",
+"s1_2": "مونتاج",
+"s1_3": "نشر",
+"s2h": "نظام العملاء المحتملين",
+"s2p": "يلقى الشركات في الكويت اللي تشغّل إعلانات، ويجمع بياناتها التجارية المعلنة، ويرسلها لنظام العملاء عندي.",
+"s2f": "244 عميل محتمل، و٢٠ مجال، و٨٥ اختبار تلقائي",
+"s2_0": "بحث عن إعلانات",
+"s2_1": "فحص الشركة",
+"s2_2": "حفظ في CRM",
+"s3h": "من تعليق إلى عضو في المجتمع",
+"s3p": "إذا أحد كتب كلمة تحت الريل، يوصله الرابط على الخاص، ويفتح صفحة مجانية، ويقدر ينضم للمجتمع. مبني على أداة مفتوحة المصدر شغّلتها عندي وطوّرتها.",
+"s3f": "أكثر من 7,200 رسالة تلقائية في ديسمبر 2026",
+"s3_0": "تعليق",
+"s3_1": "رسالة تلقائية",
+"s3_2": "صفحة مجانية",
+"s3_3": "المجتمع",
+"s4h": "لوحة التحليلات",
+"s4p": "تجمع أرقام إنستغرام والرسائل المرسلة وزيارات الصفحات والضغطات في مكان واحد، لكل فيديو. وأجرّب ٣ بدايات لكل فيديو وأشوف أي وحدة تربح.",
+"s4f": "النتائج لكل فيديو ولكل بداية",
+"s4_0": "مشاهدات",
+"s4_1": "رسائل",
+"s4_2": "زيارات",
+"s4_3": "ضغطات",
+"s5h": "أداة Skill Guard للأمان",
+"s5p": "تفحص مهارات وإضافات الذكاء الاصطناعي من المخاطر الأمنية قبل تركيبها. مبنية على NVIDIA SkillSpector.",
+"s5f": "جاهزة كملف تركيب لطلابي",
+"s5_0": "إضافة جديدة",
+"s5_1": "فحص أمني",
+"s5_2": "تركيب أو منع",
+"s6h": "واجهات بيانات (API) من صنعي",
+"s6p": "أدوات صغيرة تعطي وكلائي بيانات السوق أول بأول. وبنيت بعد مهارة لـ Claude تقرأ طلبات الشبكة في الموقع وتحوّلها إلى ملف API شغّال.",
+"s6f": "خرائط Google، ومكتبة إعلانات ميتا، وLinkedIn، وReddit، وإنستغرام، وتيك توك",
+"s6_0": "موقع",
+"s6_1": "واجهة API",
+"s6_2": "وكيل ذكي",
+"s7h": "خط إنتاج يوتيوب شورتس",
+"s7p": "يلقى المقاطع، ويمنتجها، وينشرها على القناة بدون خطوات يدوية.",
+"s7f": "مضبوط عشان ينشر ٤ شورتس باليوم",
+"s7_0": "بحث",
+"s7_1": "مونتاج",
+"s7_2": "نشر",
+"s8h": "مساعد شخصي ذكي",
+"s8p": "يتابع أهدافي ومهامي، ويرتب يومي، ويرد علي على تيليجرام.",
+"s8f": "يشتغل تلقائياً كل صباح ومساء",
+"s8_0": "أهداف",
+"s8_1": "خطة اليوم",
+"s8_2": "تيليجرام",
 "l0h": "بيع للمستشفيات والعيادات",
 "l0p": "بعت أجهزة طبية، وحجزت اجتماعاتي بنفسي، وقدّمت أكثر من ٣٠ عرض منتج لدكاترة وفرق مستشفيات.",
 "l1h": "من ٥ إلى ٦ اجتماعات باليوم",
