@@ -73,11 +73,15 @@ h1 .hl{color:var(--purple)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
 /* marquee */
-.marquee{background:var(--ink);color:var(--white);overflow:hidden;padding:22px 0;direction:ltr}
-.track{display:flex;gap:48px;width:max-content;animation:scroll 32s linear infinite}
+.marquee{background:var(--ink);color:var(--white);overflow:hidden;padding:22px 0}
+/* the end padding equals the gap, so half the track is exactly one copy and the loop has no jump */
+.track{display:flex;gap:48px;padding-inline-end:48px;width:max-content;animation:scroll 32s linear infinite}
+html[dir=rtl] .track{animation-name:scroll-rtl}
+@media(hover:hover){.marquee:hover .track{animation-play-state:paused!important}}
 .track span{font-size:clamp(20px,3vw,30px);font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:48px;white-space:nowrap}
 .track span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--lime)}
 @keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes scroll-rtl{to{transform:translateX(50%)}}
 
 /* section heads */
 section{scroll-margin-top:90px}
@@ -313,7 +317,9 @@ footer{background:var(--ink);color:var(--white);padding:56px 0 30px}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}
+  /* the word strip keeps moving, slowly (Windows with animations off reports reduced motion) */
+  .track{animation:scroll 90s linear infinite!important}html[dir=rtl] .track{animation-name:scroll-rtl!important}}
 
 /* floating whatsapp */
 .wa{position:fixed;bottom:18px;inset-inline-end:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:var(--shadow)}

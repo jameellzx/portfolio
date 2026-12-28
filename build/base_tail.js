@@ -2,14 +2,14 @@
 // Each list is rendered twice; when the glide passes the first copy it jumps back by one copy, invisibly.
 document.querySelectorAll(".carousel").forEach(c=>{
   const tr=c.querySelector(".track-x"), prev=c.querySelector(".prev"), next=c.querySelector(".next");
-  const SPEED=28;                                   // pixels per second
   const rtl=()=>document.documentElement.dir==="rtl";
   const vis=()=>[...tr.children].filter(el=>el.offsetParent);
   const step=()=>{ const v=vis(); return v.length>1 ? Math.abs(v[1].offsetLeft-v[0].offsetLeft) : 300; };
   const half=()=>{ const v=vis(), k=v.findIndex(el=>el.hasAttribute("data-clone")); return k>0 ? Math.abs(v[k].offsetLeft-v[0].offsetLeft) : 0; };
   const setX=p=>{ tr.scrollLeft = rtl() ? -p : p; };
   const getX=()=>Math.abs(tr.scrollLeft);
-  const still=matchMedia("(prefers-reduced-motion:reduce)");
+  const calm=matchMedia("(prefers-reduced-motion:reduce)");
+  const speed=()=>calm.matches ? 20 : 28;            // pixels per second; reduced motion glides slower, never stops
   let arrow=0, pos=0, hold=0, hover=false, down=false, moved=false, sx=0, sp=0, last=performance.now();
   const pause=(ms=4000)=>{ hold=performance.now()+ms; };
   const wrap=()=>{ const h=half(); if(h>0){ while(pos>=h) pos-=h; while(pos<0) pos+=h; } };
@@ -32,10 +32,10 @@ document.querySelectorAll(".carousel").forEach(c=>{
   const frame=now=>{
     const dt=Math.min(64, now-last); last=now;
     const r=tr.getBoundingClientRect(), onScreen=r.bottom>0 && r.top<innerHeight;
-    const idle=!still.matches && !c.querySelector(":focus-visible") && !hover && !down && !document.hidden && now>=hold && onScreen && !tr.querySelector(".playing");
+    const idle=!c.querySelector(":focus-visible") && !hover && !down && !document.hidden && now>=hold && onScreen && !tr.querySelector(".playing");
     if(idle){
       if(Math.abs(getX()-pos)>3) pos=getX();          // user scrolled it: carry on from there
-      pos+=SPEED*dt/1000; wrap(); setX(pos);
+      pos+=speed()*dt/1000; wrap(); setX(pos);
     }
     requestAnimationFrame(frame);
   };

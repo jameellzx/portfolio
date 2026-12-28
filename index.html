@@ -95,11 +95,15 @@ h1 .hl{color:var(--purple)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
 /* marquee */
-.marquee{background:var(--ink);color:var(--white);overflow:hidden;padding:22px 0;direction:ltr}
-.track{display:flex;gap:48px;width:max-content;animation:scroll 32s linear infinite}
+.marquee{background:var(--ink);color:var(--white);overflow:hidden;padding:22px 0}
+/* the end padding equals the gap, so half the track is exactly one copy and the loop has no jump */
+.track{display:flex;gap:48px;padding-inline-end:48px;width:max-content;animation:scroll 32s linear infinite}
+html[dir=rtl] .track{animation-name:scroll-rtl}
+@media(hover:hover){.marquee:hover .track{animation-play-state:paused!important}}
 .track span{font-size:clamp(20px,3vw,30px);font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:48px;white-space:nowrap}
 .track span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--lime)}
 @keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes scroll-rtl{to{transform:translateX(50%)}}
 
 /* section heads */
 section{scroll-margin-top:90px}
@@ -335,7 +339,9 @@ footer{background:var(--ink);color:var(--white);padding:56px 0 30px}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}
+  /* the word strip keeps moving, slowly (Windows with animations off reports reduced motion) */
+  .track{animation:scroll 90s linear infinite!important}html[dir=rtl] .track{animation-name:scroll-rtl!important}}
 
 /* floating whatsapp */
 .wa{position:fixed;bottom:18px;inset-inline-end:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:var(--shadow)}
@@ -435,7 +441,7 @@ html[dir=rtl] .float b{margin-left:6px;margin-right:0}
     <div class="hero-cta"><a class="btn btn-dark" href="#what"><span data-i18n="cta_see">See my work</span> <span class="arrow">→</span></a><a class="btn btn-purple wa-link" href="#"><span data-i18n="cta_whatsapp">Message me on WhatsApp</span></a></div>
   </div>
   <div class="phone-stage rv"><span class="dot d1"></span><span class="dot d2"></span>
-    <div class="phone"><video id="heroVid" src="videos/hero.mp4" poster="videos/hero.jpg" playsinline preload="metadata"></video>
+    <div class="phone"><video id="heroVid" src="videos/hero-manager.mp4" poster="videos/hero-manager.jpg" playsinline preload="metadata"></video>
     <button class="playbtn" id="heroPlay" aria-label="Play video"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button></div>
   </div>
 </div></section>
@@ -1541,14 +1547,14 @@ document.querySelectorAll(".filt").forEach(b=>b.addEventListener("click",()=>{
 // Each list is rendered twice; when the glide passes the first copy it jumps back by one copy, invisibly.
 document.querySelectorAll(".carousel").forEach(c=>{
   const tr=c.querySelector(".track-x"), prev=c.querySelector(".prev"), next=c.querySelector(".next");
-  const SPEED=28;                                   // pixels per second
   const rtl=()=>document.documentElement.dir==="rtl";
   const vis=()=>[...tr.children].filter(el=>el.offsetParent);
   const step=()=>{ const v=vis(); return v.length>1 ? Math.abs(v[1].offsetLeft-v[0].offsetLeft) : 300; };
   const half=()=>{ const v=vis(), k=v.findIndex(el=>el.hasAttribute("data-clone")); return k>0 ? Math.abs(v[k].offsetLeft-v[0].offsetLeft) : 0; };
   const setX=p=>{ tr.scrollLeft = rtl() ? -p : p; };
   const getX=()=>Math.abs(tr.scrollLeft);
-  const still=matchMedia("(prefers-reduced-motion:reduce)");
+  const calm=matchMedia("(prefers-reduced-motion:reduce)");
+  const speed=()=>calm.matches ? 20 : 28;            // pixels per second; reduced motion glides slower, never stops
   let arrow=0, pos=0, hold=0, hover=false, down=false, moved=false, sx=0, sp=0, last=performance.now();
   const pause=(ms=4000)=>{ hold=performance.now()+ms; };
   const wrap=()=>{ const h=half(); if(h>0){ while(pos>=h) pos-=h; while(pos<0) pos+=h; } };
@@ -1571,10 +1577,10 @@ document.querySelectorAll(".carousel").forEach(c=>{
   const frame=now=>{
     const dt=Math.min(64, now-last); last=now;
     const r=tr.getBoundingClientRect(), onScreen=r.bottom>0 && r.top<innerHeight;
-    const idle=!still.matches && !c.querySelector(":focus-visible") && !hover && !down && !document.hidden && now>=hold && onScreen && !tr.querySelector(".playing");
+    const idle=!c.querySelector(":focus-visible") && !hover && !down && !document.hidden && now>=hold && onScreen && !tr.querySelector(".playing");
     if(idle){
       if(Math.abs(getX()-pos)>3) pos=getX();          // user scrolled it: carry on from there
-      pos+=SPEED*dt/1000; wrap(); setX(pos);
+      pos+=speed()*dt/1000; wrap(); setX(pos);
     }
     requestAnimationFrame(frame);
   };
