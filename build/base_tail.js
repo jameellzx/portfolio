@@ -8,8 +8,7 @@ document.querySelectorAll(".carousel").forEach(c=>{
   const half=()=>{ const v=vis(), k=v.findIndex(el=>el.hasAttribute("data-clone")); return k>0 ? Math.abs(v[k].offsetLeft-v[0].offsetLeft) : 0; };
   const setX=p=>{ tr.scrollLeft = rtl() ? -p : p; };
   const getX=()=>Math.abs(tr.scrollLeft);
-  const calm=matchMedia("(prefers-reduced-motion:reduce)");
-  const speed=()=>calm.matches ? 20 : 28;            // pixels per second; reduced motion glides slower, never stops
+  const speed=()=>40;                            // pixels per second, also when Windows animations are off
   let arrow=0, pos=0, hold=0, hover=false, down=false, moved=false, sx=0, sp=0, last=performance.now();
   const pause=(ms=4000)=>{ hold=performance.now()+ms; };
   const wrap=()=>{ const h=half(); if(h>0){ while(pos>=h) pos-=h; while(pos<0) pos+=h; } };
@@ -35,7 +34,7 @@ document.querySelectorAll(".carousel").forEach(c=>{
     const idle=!c.querySelector(":focus-visible") && !hover && !down && !document.hidden && now>=hold && onScreen && !tr.querySelector(".playing");
     if(idle){
       if(Math.abs(getX()-pos)>3) pos=getX();          // user scrolled it: carry on from there
-      pos+=speed()*dt/1000; wrap(); setX(pos);
+      pos+=(rtl()?1:-1)*speed()*dt/1000; wrap(); setX(pos);   // cards glide to the right in both languages
     }
     requestAnimationFrame(frame);
   };
