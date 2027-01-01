@@ -8,8 +8,11 @@ const VIDEOS = {
     {id:"doki-3steps", dir:"ads", g:"doki", ig:"p/DbGWOVuOCgR/"},
     {id:"doki-gift", dir:"ads", g:"doki", ig:"p/DbGZL-YO8Mj/"},
     {id:"doki-broke", dir:"ads", g:"doki", ig:"p/DbG0lbQO1HJ/"},
-    {id:"fullout-demo", dir:"ads", g:"fullout"},
-    {id:"fullout-booking", dir:"ads", g:"fullout"}
+    {id:"sparts-launch", dir:"ads", g:"sparts", spec:true},
+    {id:"sparts-dream", dir:"ads", g:"sparts", spec:true},
+    {id:"sparts-coffee", dir:"ads", g:"sparts", spec:true},
+    {id:"fullout-demo", dir:"ads", g:"fullout", spec:true},
+    {id:"fullout-booking", dir:"ads", g:"fullout", spec:true}
   ],
   vwall: [
     {id:"tv-reel", dir:"edits", g:"edits", tag:"reel", ig:"reel/DhLGRruIa57/"},
@@ -79,7 +82,7 @@ function renderSites(){
 function renderWall(id){
   const t = I18N[lang], wall = $(id);
   const one = clone => VIDEOS[id].map(a=>{
-    const [title,desc] = t.vid[a.id], pill = a.dir==="ads" ? (a.win?t.win+" · ":"")+t["f_"+a.g]+(a.g==="fullout"?" · "+t.vtag.spec:"") : t.vtag[a.tag], src=`videos/${a.dir}/${a.id}`;
+    const [title,desc] = t.vid[a.id], pill = a.dir==="ads" ? (a.win?t.win+" · ":"")+t["f_"+a.g]+(a.spec?" · "+t.vtag.spec:"") : t.vtag[a.tag], src=`videos/${a.dir}/${a.id}`;
     return `<div class="reel${a.wide?' wide':''}" data-g="${a.g}" ${clone?'data-clone aria-hidden="true"':''}>
       <div class="phone" style="position:relative">
         <video src="${src}.mp4" poster="${src}.jpg" playsinline preload="none" loop ${clone?'tabindex="-1"':'tabindex="0"'} role="button" aria-label="${title}"></video>
